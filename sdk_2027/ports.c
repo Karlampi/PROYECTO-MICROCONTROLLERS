@@ -12,6 +12,6 @@ void init_ports(void){
 	DDRD &= ~(1 << PD2 | 1 << PD3); //PD2 y PD3 como entrada
 	PORTD |= (1 << PD2 | 1 << PD3); //activa Rp
 	//define salidas para I2C
-	DDRC |= (1 << PC4 | 1 << PC5); //PC4 y PC5 como salida
-	PORTC |= (1 << PC4 | 1 << PC5); //activa Rp	
+	DDRC &= ~((1 << PC4) | (1 << PC5)); // PC4 (SDA) y PC5 (SCL) como entrada
+	PORTC |= (1 << PC4) | (1 << PC5);   // Activa pull-up interno
 }
