@@ -91,7 +91,7 @@ void bme280_compensate(int32_t adc_T, int32_t adc_P, int32_t adc_H, int32_t *com
     if (var1_P == 0) {
         *comp_P = 0;
     } else {
-        p = (((uint32_t)(((int32_t)1048576) - adc_P) - (var2_P >> 6))) * 3125;
+        p = (((uint32_t)(((int32_t)1048576) - adc_P) - (var2_P >> 12))) * 3125;
         if (p < 0x80000000) {
             p = (p << 1) / ((uint32_t)var1_P);
         } else {
